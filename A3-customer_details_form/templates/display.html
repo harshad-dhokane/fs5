@@ -9,27 +9,37 @@
 
 <div class="container mt-5">
     <h2 class="mb-4">Customer Details Submitted</h2>
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
+    <table class="table table-bordered mt-4">
+        <thead class="table-primary">
             <tr>
-                <th>Customer Name</th>
-                <th>Email</th>
-                <th>Mobile Number</th>
-                <th>PIN</th>
-                <th>Address</th>
+                <th>Field</th>
+                <th>Value</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>{{custName}}</td>
-                <td>{{email}}</td>
-                <td>{{mobileNo}}</td>
-                <td>{{pin}}</td>
-                <td>{{address}}</td>
+                <td>Customer Name</td>
+                <td>{{ custName }}</td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td>{{ email }}</td>
+            </tr>
+            <tr>
+                <td>Mobile Number</td>
+                <td>{{ mobileNo }}</td>
+            </tr>
+            <tr>
+                <td>PIN</td>
+                <td>{{ pin }}</td>
+            </tr>
+            <tr>
+                <td>Address</td>
+                <td>{{ address }}</td>
             </tr>
         </tbody>
     </table>
-    <a href="/" class="btn btn-secondary">Back to Form</a>
+    <a href="/" class="btn btn-primary">Back to Form</a>
 </div>
 
 </body>

@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <title>Customer Form</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
 </head>
 <body class="bg-light">
 
 <div class="container mt-5">
-    <h2 class="mb-4">Customer Details Form</h2>
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
+  <h2 class="mb-4">Customer Details Form</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         <div>
           {% for category, message in messages %}
@@ -19,30 +19,64 @@
         </div>
       {% endif %}
     {% endwith %}
+  <form method="POST" action="/">
+    <div class="mb-3">
+      <label for="custName" class="form-label">Customer Name:</label>
+      <input type="text" id="custName" name="custName" class="form-control" placeholder="Enter your full name" required>
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email:</label>
+      <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+    </div>
+    <div class="mb-3">
+      <label for="mobileNo" class="form-label">Mobile Number:</label>
+      <input type="tel" id="mobileNo" name="mobileNo" class="form-control" placeholder="Enter your mobile number" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
+    </div>
+    <div class="mb-3">
+      <label for="address" class="form-label">Address:</label>
+      <textarea id="address" name="address" class="form-control" placeholder="Enter your complete address" rows="3" required></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="pin" class="form-label">PIN Code:</label>
+      <input type="text" id="pin" name="pin" class="form-control" placeholder="Enter your pincode" pattern="[0-9]{6}" title="Please enter a valid 6-digit pincode" required>
+    </div>
+    <div class="mb-3">
+      <button type="submit" class="btn btn-primary">Submit Details</button>
+    </div>
+  </form>
 
-    <form method="POST" action="/">
-        <div class="mb-3">
-            <label class="form-label">Customer Name</label>
-            <input type="text" class="form-control" name="custName" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" name="email" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Mobile Number</label>
-            <input type="text" class="form-control" name="mobileNo" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">PIN Code</label>
-            <input type="text" class="form-control" name="pin" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Address</label>
-            <textarea class="form-control" name="address" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
-    </form>
+  {% if customer %}
+  <table class="table table-bordered mt-4">
+    <thead class="table-primary">
+      <tr>
+        <th>Field</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Name</td>
+        <td>{{ customer.name }}</td>
+      </tr>
+      <tr>
+        <td>Email</td>
+        <td>{{ customer.email }}</td>
+      </tr>
+      <tr>
+        <td>Mobile Number</td>
+        <td>{{ customer.mobile }}</td>
+      </tr>
+      <tr>
+        <td>Address</td>
+        <td>{{ customer.address }}</td>
+      </tr>
+      <tr>
+        <td>Pincode</td>
+        <td>{{ customer.pincode }}</td>
+      </tr>
+    </tbody>
+  </table>
+  {% endif %}
 </div>
 
 </body>
